@@ -1,0 +1,370 @@
+/* =========================================================
+   KHOIRUN NURAINI — Roasted Cocoa & White Stylesheet
+   Palet Warna: Coklat Panggang Sedang-Pekat (#3E2415 & #563420),
+   Coklat Kenari (#855333), Pasir Hangat (#EFE3D6), & Putih (#FFFFFF)
+   ========================================================= */
+
+/* 1. VARIABEL PALET WARNA */
+:root {
+    --cocoa-deep: #3E2415;       /* Coklat panggang tua untuk judul & footer */
+    --cocoa-rich: #563420;       /* Coklat utama medium-dark untuk hero & panel */
+    --cocoa-walnut: #855333;     /* Coklat kenari hangat untuk aksen & tombol */
+    --cocoa-tan: #C59B76;        /* Coklat karamel muda untuk border & sorotan */
+    --cocoa-sand: #EFE3D6;       /* Coklat pasir lembut untuk latar sekunder */
+    --cocoa-cream: #FAF6F2;      /* Putih gading hangat */
+    --cocoa-white: #FFFFFF;      /* Putih bersih */
+    --cocoa-muted: #5C4436;      /* Coklat teks paragraf agar nyaman dibaca */
+}
+
+/* 2. PENGATURAN DASAR & TIPOGRAFI */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--cocoa-deep);
+    background-color: var(--cocoa-white);
+    overflow-x: hidden;
+}
+
+.font-serif {
+    font-family: 'Playfair Display', serif;
+}
+
+.font-sans {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.tracking-wider {
+    letter-spacing: 0.1em;
+}
+
+/* Scrollbar Bertema Coklat Pekat */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--cocoa-sand);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--cocoa-walnut);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--cocoa-deep);
+}
+
+/* 3. KELAS UTILITAS WARNA & BORDER */
+.bg-cocoa-deep { background-color: var(--cocoa-deep) !important; }
+.bg-cocoa-rich { background-color: var(--cocoa-rich) !important; }
+.bg-walnut { background-color: var(--cocoa-walnut) !important; }
+.bg-sand { background-color: var(--cocoa-sand) !important; }
+.bg-cream-sand { background-color: var(--cocoa-cream) !important; }
+
+.text-cocoa-deep { color: var(--cocoa-deep) !important; }
+.text-walnut { color: var(--cocoa-walnut) !important; }
+.text-tan { color: var(--cocoa-tan) !important; }
+.text-sand { color: var(--cocoa-sand) !important; }
+.text-muted-cocoa { color: var(--cocoa-muted) !important; }
+
+.border-tan { border: 1px solid var(--cocoa-tan) !important; }
+.border-cocoa { border-color: var(--cocoa-rich) !important; }
+.border-start-cocoa { border-left: 5px solid var(--cocoa-rich) !important; }
+
+.shadow-cocoa {
+    box-shadow: 0 16px 36px -12px rgba(62, 36, 21, 0.22) !important;
+}
+
+/* Ukuran Ikon */
+.icon-sm { width: 16px; height: 16px; }
+.icon-md { width: 22px; height: 22px; }
+
+.icon-sq-sm {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-sq-md {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 4. TOMBOL KUSTOM TEMA COKLAT & PUTIH */
+.btn-white-cocoa {
+    background-color: var(--cocoa-white);
+    color: var(--cocoa-deep);
+    border: 1.5px solid var(--cocoa-white);
+    transition: all 0.25s ease;
+}
+
+.btn-white-cocoa:hover {
+    background-color: var(--cocoa-sand);
+    color: var(--cocoa-deep);
+    border-color: var(--cocoa-sand);
+}
+
+.btn-outline-sand {
+    background-color: transparent;
+    color: var(--cocoa-white);
+    border: 1.5px solid var(--cocoa-tan);
+    transition: all 0.25s ease;
+}
+
+.btn-outline-sand:hover {
+    background-color: var(--cocoa-walnut);
+    color: var(--cocoa-white);
+    border-color: var(--cocoa-walnut);
+}
+
+.btn-cocoa-rich {
+    background-color: var(--cocoa-rich);
+    color: var(--cocoa-white);
+    border: 1px solid var(--cocoa-rich);
+    transition: all 0.25s ease;
+}
+
+.btn-cocoa-rich:hover {
+    background-color: var(--cocoa-deep);
+    color: var(--cocoa-white);
+}
+
+.btn-outline-cocoa {
+    background-color: var(--cocoa-white);
+    color: var(--cocoa-rich);
+    border: 1.5px solid var(--cocoa-rich);
+    transition: all 0.25s ease;
+}
+
+.btn-outline-cocoa:hover {
+    background-color: var(--cocoa-rich);
+    color: var(--cocoa-white);
+}
+
+.btn-sand {
+    background-color: var(--cocoa-sand);
+    color: var(--cocoa-deep);
+    border: 1px solid var(--cocoa-tan);
+    transition: all 0.25s ease;
+}
+
+.btn-sand:hover {
+    background-color: var(--cocoa-rich);
+    color: var(--cocoa-white);
+    border-color: var(--cocoa-rich);
+}
+
+/* 5. FLOATING PILL NAVBAR */
+.floating-navbar {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--cocoa-tan);
+}
+
+.brand-dot {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+}
+
+.floating-navbar .nav-link {
+    color: var(--cocoa-muted);
+    transition: color 0.2s ease;
+}
+
+.floating-navbar .nav-link:hover {
+    color: var(--cocoa-rich);
+}
+
+.lang-pill-group {
+    background-color: var(--cocoa-sand);
+    border: 1px solid var(--cocoa-tan);
+}
+
+.btn-lang-active {
+    background-color: var(--cocoa-rich) !important;
+    color: var(--cocoa-white) !important;
+}
+
+.btn-lang-inactive {
+    background-color: transparent !important;
+    color: var(--cocoa-deep) !important;
+}
+
+/* 6. HERO SECTION (COKLAT PANGGANG & BENTUK POTONGAN DAUN / LEAF-CUT) */
+.hero-cocoa-section {
+    background: linear-gradient(135deg, var(--cocoa-deep) 0%, var(--cocoa-rich) 60%, #6D4229 100%);
+    border-radius: 0 0 3rem 3rem;
+}
+
+.hero-geo-circle {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    border: 1px solid rgba(197, 155, 118, 0.2);
+    top: -120px;
+    right: -100px;
+    pointer-events: none;
+}
+
+.hero-desc-limit {
+    max-width: 560px;
+}
+
+.pulse-tan {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--cocoa-tan);
+    display: inline-block;
+    animation: pulseTan 1.8s infinite;
+}
+
+@keyframes pulseTan {
+    0% { box-shadow: 0 0 0 0 rgba(197, 155, 118, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(197, 155, 118, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(197, 155, 118, 0); }
+}
+
+/* Bentuk Bingkai Potongan Daun Asimetris (Diagonal Leaf-Cut) */
+.leaf-wrapper {
+    width: 280px;
+    height: 330px;
+}
+
+@media (min-width: 576px) {
+    .leaf-wrapper {
+        width: 315px;
+        height: 365px;
+    }
+}
+
+.leaf-offset-border {
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--cocoa-tan);
+    border-radius: 4.5rem 0.75rem 4.5rem 0.75rem;
+    transform: translate(14px, 14px);
+    z-index: 1;
+}
+
+.leaf-photo-box {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 4.5rem 0.75rem 4.5rem 0.75rem;
+    z-index: 2;
+}
+
+.leaf-photo-img {
+    border-radius: 4.1rem 0.5rem 4.1rem 0.5rem;
+}
+
+.hero-badge-bl {
+    position: absolute;
+    bottom: -14px;
+    left: -16px;
+    z-index: 3;
+}
+
+.hero-badge-tr {
+    position: absolute;
+    top: 16px;
+    right: -14px;
+    z-index: 3;
+}
+
+/* 7. BENTUK BENTO, SHOWCASE & KARTU INTERAKTIF */
+.rounded-cut-tl {
+    border-radius: 3rem 1rem 3rem 1rem !important;
+}
+
+.section-title-limit {
+    max-width: 640px;
+}
+
+.max-w-showcase {
+    max-width: 980px;
+}
+
+.card-lift {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card-lift:hover {
+    box-shadow: 0 20px 40px -12px rgba(62, 36, 21, 0.25) !important;
+    border-color: var(--cocoa-walnut) !important;
+}
+
+.showcase-img-wrap {
+    height: 270px;
+    overflow: hidden;
+}
+
+.showcase-img {
+    transition: transform 0.5s ease;
+}
+
+.card-lift:hover .showcase-img {
+    transform: scale(1.05);
+}
+
+.showcase-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(62, 36, 21, 0.35);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.showcase-img-wrap:hover .showcase-overlay {
+    opacity: 1;
+}
+
+/* Chip / Pill Skill tanpa persentase */
+.skill-chip {
+    background-color: var(--cocoa-white);
+    color: var(--cocoa-deep);
+    border: 1px solid var(--cocoa-tan);
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+
+.skill-chip:hover {
+    background-color: var(--cocoa-rich);
+    color: var(--cocoa-white);
+    border-color: var(--cocoa-rich);
+}
+
+/* 8. SERTIFIKAT & MODAL LIGHTBOX */
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.featured-cert-box {
+    aspect-ratio: 16 / 11;
+}
+
+.dance-cert-box {
+    aspect-ratio: 4 / 3;
+}
+
+.lightbox-body-area {
+    min-height: 260px;
+    max-height: 70vh;
+}
+
+.lightbox-preview-img {
+    max-height: 60vh;
+    object-fit: contain;
+}

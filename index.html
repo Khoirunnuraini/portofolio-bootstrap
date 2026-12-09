@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHOIRUN NURAINI — Portfolio</title>
+
+    <!-- 1. Google Fonts: Playfair Display (Judul Editorial) & Plus Jakarta Sans (Teks Modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- 2. Bootstrap 5.3 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 3. Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- 4. Custom Stylesheet (Tema Roasted Cocoa & White) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-white text-cocoa-deep">
+
+    <!-- =========================================================
+         FLOATING PILL NAVBAR (MODEL BARU MELAYANG)
+         ========================================================= -->
+    <header class="sticky-top pt-3 px-2 px-md-4 z-3">
+        <nav class="navbar navbar-expand-md container floating-navbar rounded-pill px-4 py-2 shadow-cocoa">
+            <!-- Brand / Logo dengan Lencana Coklat Pekat -->
+            <a class="navbar-brand d-inline-flex align-items-center gap-2 fw-bold font-serif text-cocoa-deep" href="#home">
+                <span class="brand-dot bg-cocoa-rich text-white rounded-circle d-inline-flex align-items-center justify-content-center">A</span>
+                <span class="tracking-wider">AINI</span>
+            </a>
+
+            <!-- Pengalih Bahasa (ID | EN) & Tombol Menu Mobile -->
+            <div class="d-flex align-items-center gap-2 order-md-3">
+                <div class="lang-pill-group d-inline-flex align-items-center rounded-pill p-1" role="group" aria-label="Language Switcher">
+                    <button id="btn-id" type="button" onclick="setLanguage('id')" class="btn btn-sm rounded-pill fw-bold px-3 py-1 btn-lang-active">
+                        ID
+                    </button>
+                    <button id="btn-en" type="button" onclick="setLanguage('en')" class="btn btn-sm rounded-pill fw-bold px-3 py-1 btn-lang-inactive">
+                        EN
+                    </button>
+                </div>
+
+                <button class="navbar-toggler border-0 shadow-none p-1 text-cocoa-deep" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Buka Menu">
+                    <i data-lucide="menu" class="icon-md"></i>
+                </button>
+            </div>
+
+            <!-- Menu Navigasi Utama -->
+            <div class="collapse navbar-collapse justify-content-center order-md-2" id="mainNavbar">
+                <ul class="navbar-nav gap-md-3 py-3 py-md-0 text-center">
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="#about" onclick="closeMobileMenu()" data-i18n="nav_about">Tentang Saya</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="#projects" onclick="closeMobileMenu()" data-i18n="nav_projects">Projek</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="#skills" onclick="closeMobileMenu()" data-i18n="nav_skills">Skill</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="#certificates" onclick="closeMobileMenu()" data-i18n="nav_certs">Sertifikat</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-semibold" href="#contact" onclick="closeMobileMenu()" data-i18n="nav_contact">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =========================================================
+         1. HERO SECTION (LATAR ROASTED COCOA & BINGKAI LEAF-CUT)
+         ========================================================= -->
+    <section id="home" class="hero-cocoa-section text-white position-relative overflow-hidden py-5 mt-3">
+        <!-- Ornamen Garis Geometris Halus -->
+        <div class="hero-geo-circle"></div>
+
+        <div class="container py-4 py-lg-5 position-relative">
+            <div class="row align-items-center g-5">
+                
+                <!-- Kolom Kiri: Teks Perkenalan Utama -->
+                <div class="col-lg-7 text-center text-lg-start order-2 order-lg-1">
+                    <div class="gsap-hero-item d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-white bg-opacity-10 border border-tan text-sand small fw-semibold mb-4">
+                        <span class="pulse-tan"></span>
+                        <span data-i18n="hero_welcome">Selamat Datang</span>
+                    </div>
+
+                    <h1 class="gsap-hero-item font-serif display-4 fw-bold text-white lh-sm mb-3">
+                        <span class="d-block font-sans fs-5 fw-semibold text-tan mb-2" data-i18n="hero_greeting">
+                            Halo, perkenalkan saya
+                        </span>
+                        KHOIRUN NURAINI
+                    </h1>
+
+                    <p class="gsap-hero-item lead text-sand fs-6 mb-4 mx-auto mx-lg-0 hero-desc-limit" data-i18n="hero_subtitle">
+                        Pelajar TJKT SMKN 1 Blitar sekaligus Penari Tradisional & Modern Dance berprestasi yang memadukan ketelitian teknologi dengan keindahan seni gerak.
+                    </p>
+
+                    <!-- Tombol CTA Kontras Putih & Coklat -->
+                    <div class="gsap-hero-item d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-3">
+                        <a href="#projects" class="btn btn-white-cocoa btn-lg rounded-pill px-4 py-2 fs-6 fw-bold d-inline-flex align-items-center gap-2 shadow">
+                            <span data-i18n="hero_cta_project">Lihat Projek</span>
+                            <i data-lucide="arrow-right" class="icon-sm"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-outline-sand btn-lg rounded-pill px-4 py-2 fs-6 fw-semibold d-inline-flex align-items-center gap-2">
+                            <i data-lucide="send" class="icon-sm"></i>
+                            <span data-i18n="hero_cta_contact">Hubungi Saya</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Foto Profil Bentuk Potongan Daun (Leaf-Cut Frame) -->
+                <div class="col-lg-5 d-flex justify-content-center justify-content-lg-end order-1 order-lg-2">
+                    <div class="gsap-hero-photo position-relative leaf-wrapper">
+                        <!-- Lapisan Bingkai Garis Offset -->
+                        <div class="leaf-offset-border"></div>
+
+                        <!-- Foto Profil Utama -->
+                        <div class="leaf-photo-box bg-white p-2 shadow-lg">
+                            <img 
+                                src="foto.jpg" 
+                                alt="Khoirun Nuraini" 
+                                class="w-100 h-100 object-fit-cover leaf-photo-img"
+                                onerror="this.onerror=null; this.src=createFallbackSVG('foto.jpg', 'KHOIRUN NURAINI', '#563420', '#EFE3D6');"
+                            >
+                        </div>
+
+                        <!-- Floating Card Kiri Bawah -->
+                        <div class="gsap-float-badge hero-badge-bl bg-white text-cocoa-deep rounded-4 px-3 py-2 shadow d-flex align-items-center gap-2">
+                            <div class="icon-sq-sm bg-cocoa-rich text-white rounded-3">
+                                <i data-lucide="cpu" class="icon-sm"></i>
+                            </div>
+                            <div class="text-start">
+                                <small class="d-block text-muted-cocoa lh-1" style="font-size: 11px;">SMKN 1 Blitar</small>
+                                <strong class="small text-cocoa-deep">TJKT Student</strong>
+                            </div>
+                        </div>
+
+                        <!-- Floating Card Kanan Atas -->
+                        <div class="gsap-float-badge hero-badge-tr bg-walnut text-white border border-tan rounded-pill px-3 py-2 shadow d-flex align-items-center gap-2">
+                            <i data-lucide="sparkles" class="icon-sm text-sand"></i>
+                            <span class="small fw-bold" data-i18n="badge_dancer">Tari & Dance</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         2. ABOUT ME SECTION (MODEL BENTO GRID ASIMETRIS)
+         ========================================================= -->
+    <section id="about" class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="row g-4 align-items-stretch">
+                
+                <!-- Bento Tile Utama (Kiri - Coklat Pekat) -->
+                <div class="col-lg-6">
+                    <div class="gsap-bento-card h-100 bg-cocoa-rich text-white rounded-cut-tl p-4 p-md-5 d-flex flex-column justify-content-between shadow-cocoa">
+                        <div>
+                            <span class="badge bg-white bg-opacity-15 text-sand border border-tan rounded-pill px-3 py-2 text-uppercase tracking-wider mb-3" data-i18n="about_tag">
+                                Tentang Saya
+                            </span>
+                            <h2 class="font-serif fw-bold display-6 mb-3" data-i18n="about_title">
+                                Mengenal Lebih Dekat
+                            </h2>
+                            <p class="text-sand lh-lg mb-0" data-i18n="about_desc">
+                                Saya adalah pelajar SMKN 1 Blitar jurusan TJKT (Teknik Jaringan Komputer dan Telekomunikasi) yang juga aktif di bidang seni tari dan dance serta memiliki beberapa sertifikat kejuaraan.
+                            </p>
+                        </div>
+                        <div class="pt-4 mt-4 border-top border-light border-opacity-25 d-flex align-items-center gap-3">
+                            <span class="badge bg-walnut text-white rounded-pill px-3 py-2">SMKN 1 Blitar</span>
+                            <span class="small text-sand">Tech &amp; Performing Arts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bento Tiles Kanan (2 Kartu Bertumpuk dengan Gaya Kontras) -->
+                <div class="col-lg-6 d-flex flex-column gap-4">
+                    <!-- Bento Tile 2: Fokus Akademik & TJKT (Latar Pasir Coklat) -->
+                    <div class="gsap-bento-card flex-fill bg-sand border-tan rounded-4 p-4 shadow-sm card-lift">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="icon-sq-md bg-cocoa-deep text-white rounded-3 flex-shrink-0">
+                                <i data-lucide="network" class="icon-md"></i>
+                            </div>
+                            <div>
+                                <h3 class="h5 fw-bold text-cocoa-deep mb-2" data-i18n="about_card1_title">
+                                    Pelajar TJKT SMKN 1 Blitar
+                                </h3>
+                                <p class="small text-muted-cocoa mb-0 lh-lg" data-i18n="about_card1_desc">
+                                    Mendalami administrasi infrastruktur jaringan, manajemen basis data, serta pengembangan aplikasi perkantoran dan kasir.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bento Tile 3: Fokus Seni Tari & Kejuaraan (Latar Putih dengan Aksen Kiri Tebal) -->
+                    <div class="gsap-bento-card flex-fill bg-white border-tan border-start-cocoa rounded-4 p-4 shadow-sm card-lift">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="icon-sq-md bg-walnut text-white rounded-3 flex-shrink-0">
+                                <i data-lucide="trophy" class="icon-md"></i>
+                            </div>
+                            <div>
+                                <h3 class="h5 fw-bold text-cocoa-deep mb-2" data-i18n="about_card2_title">
+                                    Seni Tari, Dance &amp; Kejuaraan
+                                </h3>
+                                <p class="small text-muted-cocoa mb-0 lh-lg" data-i18n="about_card2_desc">
+                                    Aktif tampil dan berkompetisi pada ajang seni tari tradisional maupun modern dance dengan raihan berbagai sertifikat kejuaraan.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         3. MY PROJECTS SECTION (HORIZONTAL SHOWCASE CARDS)
+         ========================================================= -->
+    <section id="projects" class="py-5 bg-cream-sand">
+        <div class="container py-4">
+            <!-- Header Section -->
+            <div class="gsap-section-head text-center mx-auto mb-5 section-title-limit">
+                <span class="badge bg-cocoa-rich text-white rounded-pill px-3 py-2 text-uppercase tracking-wider mb-3" data-i18n="proj_tag">
+                    Karya &amp; Praktikum
+                </span>
+                <h2 class="font-serif fw-bold text-cocoa-deep display-6 mb-2" data-i18n="proj_title">
+                    Projek Saya
+                </h2>
+                <p class="text-muted-cocoa" data-i18n="proj_subtitle">
+                    Hasil pengembangan sistem basis data dan aplikasi kasir yang telah saya bangun. Klik gambar untuk memperbesar.
+                </p>
+            </div>
+
+            <!-- Daftar Projek Horizontal Berselang-seling -->
+            <div class="d-flex flex-column gap-4 max-w-showcase mx-auto">
+                
+                <!-- Projek 1: Database (Gambar Kiri, Teks Kanan -> Index Lightbox 0) -->
+                <article class="gsap-project-left card bg-white border-tan rounded-4 overflow-hidden shadow-cocoa card-lift">
+                    <div class="row g-0 align-items-center">
+                        <div class="col-md-6">
+                            <div class="showcase-img-wrap position-relative bg-cocoa-deep cursor-pointer" onclick="openLightboxByIndex(0)">
+                                <img 
+                                    src="database.jpeg" 
+                                    alt="Projek Database" 
+                                    class="w-100 h-100 object-fit-cover showcase-img"
+                                    onerror="this.onerror=null; this.src=createFallbackSVG('database.jpeg', 'Projek Sistem Database', '#4E2F1D', '#EFE3D6');"
+                                >
+                                <div class="showcase-overlay d-flex align-items-center justify-content-center">
+                                    <span class="badge bg-white text-cocoa-deep rounded-pill px-3 py-2 shadow d-inline-flex align-items-center gap-1">
+                                        <i data-lucide="zoom-in" class="icon-sm text-walnut"></i>
+                                        <span data-i18n="view_detail">Perbesar Gambar</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card-body p-4 p-lg-5">
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <span class="badge bg-sand text-cocoa-deep border-tan rounded-pill px-3 py-1">Database</span>
+                                    <span class="badge bg-sand text-cocoa-deep border-tan rounded-pill px-3 py-1">SQL / Relasional</span>
+                                </div>
+                                <h3 class="h4 font-serif fw-bold text-cocoa-deep mb-3" data-i18n="proj1_title">
+                                    Projek Database
+                                </h3>
+                                <p class="small text-muted-cocoa lh-lg mb-4" data-i18n="proj1_desc">
+                                    Perancangan struktur tabel relasional, normalisasi data, dan pengelolaan query basis data agar penyimpanan informasi berjalan rapi, aman, dan terstruktur.
+                                </p>
+                                <button type="button" onclick="openLightboxByIndex(0)" class="btn btn-outline-cocoa btn-sm rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-2">
+                                    <i data-lucide="maximize-2" class="icon-sm"></i>
+                                    <span data-i18n="view_detail">Perbesar Gambar</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projek 2: Kasir (Teks Kiri, Gambar Kanan -> Index Lightbox 1) -->
+                <article class="gsap-project-right card bg-white border-tan rounded-4 overflow-hidden shadow-cocoa card-lift">
+                    <div class="row g-0 align-items-center">
+                        <div class="col-md-6 order-2 order-md-1">
+                            <div class="card-body p-4 p-lg-5">
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <span class="badge bg-sand text-cocoa-deep border-tan rounded-pill px-3 py-1">Point of Sale</span>
+                                    <span class="badge bg-sand text-cocoa-deep border-tan rounded-pill px-3 py-1" data-i18n="proj2_badge">Aplikasi Kasir</span>
+                                </div>
+                                <h3 class="h4 font-serif fw-bold text-cocoa-deep mb-3" data-i18n="proj2_title">
+                                    Projek Kasir
+                                </h3>
+                                <p class="small text-muted-cocoa lh-lg mb-4" data-i18n="proj2_desc">
+                                    Aplikasi transaksi kasir untuk pencatatan penjualan, kalkulasi total pembayaran otomatis, manajemen stok produk, serta laporan rekap transaksi harian.
+                                </p>
+                                <button type="button" onclick="openLightboxByIndex(1)" class="btn btn-outline-cocoa btn-sm rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-2">
+                                    <i data-lucide="maximize-2" class="icon-sm"></i>
+                                    <span data-i18n="view_detail">Perbesar Gambar</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6 order-1 order-md-2">
+                            <div class="showcase-img-wrap position-relative bg-cocoa-deep cursor-pointer" onclick="openLightboxByIndex(1)">
+                                <img 
+                                    src="kasir.jpeg" 
+                                    alt="Projek Kasir" 
+                                    class="w-100 h-100 object-fit-cover showcase-img"
+                                    onerror="this.onerror=null; this.src=createFallbackSVG('kasir.jpeg', 'Projek Aplikasi Kasir', '#633C26', '#FFFFFF');"
+                                >
+                                <div class="showcase-overlay d-flex align-items-center justify-content-center">
+                                    <span class="badge bg-white text-cocoa-deep rounded-pill px-3 py-2 shadow d-inline-flex align-items-center gap-1">
+                                        <i data-lucide="zoom-in" class="icon-sm text-walnut"></i>
+                                        <span data-i18n="view_detail">Perbesar Gambar</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         4. MY SKILLS SECTION (KARTU HEADER COKLAT PEKAT - TANPA PERSEN)
+         ========================================================= -->
+    <section id="skills" class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="gsap-section-head text-center mx-auto mb-5 section-title-limit">
+                <span class="badge bg-sand text-cocoa-deep border-tan rounded-pill px-3 py-2 text-uppercase tracking-wider mb-3" data-i18n="skill_tag">
+                    Kompetensi &amp; Bakat
+                </span>
+                <h2 class="font-serif fw-bold text-cocoa-deep display-6 mb-2" data-i18n="skill_title">
+                    Skill Saya
+                </h2>
+                <p class="text-muted-cocoa" data-i18n="skill_subtitle">
+                    Kombinasi keahlian teknis di bidang TJKT &amp; aplikasi serta kemampuan artistik dalam seni tari dan pertunjukan.
+                </p>
+            </div>
+
+            <div class="row g-4 justify-content-center max-w-showcase mx-auto">
+                
+                <!-- Kategori 1: Bidang TJKT & IT -->
+                <div class="col-md-6">
+                    <div class="gsap-skill-card card h-100 border-tan rounded-4 overflow-hidden shadow-sm">
+                        <div class="bg-cocoa-rich text-white p-4 d-flex align-items-center gap-3">
+                            <div class="icon-sq-md bg-white bg-opacity-15 text-sand rounded-3">
+                                <i data-lucide="server" class="icon-md"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-0" data-i18n="skill_cat_it">Bidang TJKT &amp; IT</h3>
+                        </div>
+                        <div class="card-body bg-cream-sand p-4">
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="skill-chip rounded-pill px-3 py-2 fw-semibold" data-i18n="sk_net">Administrasi Jaringan</span>
+                                <span class="skill-chip rounded-pill px-3 py-2 fw-semibold" data-i18n="sk_db">Manajemen Database</span>
+                                <span class="skill-chip rounded-pill px-3 py-2 fw-semibold" data-i18n="sk_pos">Aplikasi Kasir &amp; Perkantoran</span>
+                                <span class="skill-chip rounded-pill px-3 py-2 fw-semibold">MikroTik &amp; Routing Dasar</span>
+                                <span class="skill-chip rounded-pill px-3 py-2 fw-semibold">Instalasi &amp; Troubleshooting</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategori 2: Bidang Seni Tari & Pertunjukan -->
+                <div class="col-md-6">
+                    <div class="gsap-skill-card card h-100 border-tan rounded-4 overflow-hidden shadow-sm">
+                        <div class="bg-walnut text-white p-4 d-flex align-items-center gap-3">
+                            <div class="icon-sq-md bg-white bg-opacity-15 text-sand rounded-3">
+                                <i data-lucide="sparkles" class="icon-md"></i>
+                            </div>
+                            <h3 class="h5 fw-bold mb-0" data-i18n="skill_cat_art">Bidang Seni Tari &amp; Pertunjukan</h3>
+                        </div>
+                        <div class="card-body bg-cream-sand p-4">
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="skill-chip rounded-pill px-3 py-2 fw-semibold" data-i18n="sk_trad">Tari Tradisional</span>
+                                <span class="skill-chip rounded-pill px-3 py-2 fw-semibold">Modern Dance</span>
+                                <span class="skill-chip rounded-pill px-3 py-2 fw-semibold" data-i18n="sk_choreo">Koreografi &amp; Pertunjukan</span>
+                                <span class="skill-chip rounded-pill px-3 py-2 fw-semibold" data-i18n="sk_expr">Ekspresi &amp; Keluwesan Gerak</span>
+                                <span class="skill-chip rounded-pill px-3 py-2 fw-semibold" data-i18n="sk_team">Kekompakan Tim Tari</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         5. CERTIFICATES SECTION (sertif.jpg + 1.jpg s/d 5.jpg)
+         ========================================================= -->
+    <section id="certificates" class="py-5 bg-sand border-top border-bottom border-tan">
+        <div class="container py-4">
+            <div class="gsap-section-head text-center mx-auto mb-5 section-title-limit">
+                <span class="badge bg-cocoa-rich text-white rounded-pill px-3 py-2 text-uppercase tracking-wider mb-3" data-i18n="cert_tag">
+                    Pencapaian &amp; Penghargaan
+                </span>
+                <h2 class="font-serif fw-bold text-cocoa-deep display-6 mb-2" data-i18n="cert_title">
+                    Sertifikat
+                </h2>
+                <p class="text-muted-cocoa" data-i18n="cert_subtitle">
+                    Sertifikat kompetensi utama serta 5 sertifikat kejuaraan seni tari dan dance. Klik gambar untuk membuka preview.
+                </p>
+            </div>
+
+            <!-- Sertifikat Utama: sertif.jpg dalam Bingkai Coklat Pekat (Index Lightbox = 2) -->
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-9">
+                    <div class="gsap-featured-cert card bg-cocoa-rich text-white border-0 rounded-4 p-3 p-md-4 shadow-cocoa card-lift cursor-pointer" onclick="openLightboxByIndex(2)">
+                        <div class="row g-4 align-items-center">
+                            <div class="col-md-7">
+                                <div class="featured-cert-box rounded-3 overflow-hidden bg-cocoa-deep position-relative">
+                                    <img 
+                                        src="sertif.jpg" 
+                                        alt="Sertifikat" 
+                                        class="w-100 h-100 object-fit-cover showcase-img"
+                                        onerror="this.onerror=null; this.src=createFallbackSVG('sertif.jpg', 'Sertifikat Kompetensi / Utama', '#3E2415', '#EFE3D6');"
+                                    >
+                                    <span class="badge bg-white text-cocoa-deep rounded-pill px-3 py-1 position-absolute top-0 start-0 m-3 fw-bold shadow-sm">
+                                        Featured
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-md-5 text-center text-md-start">
+                                <span class="badge bg-walnut text-sand border border-tan rounded-pill px-3 py-1 mb-2">Kompetensi</span>
+                                <h3 class="h5 font-serif fw-bold text-white mb-2" data-i18n="cert_main_title">
+                                    Sertifikat Kompetensi / Utama
+                                </h3>
+                                <p class="small text-sand mb-3">File: sertif.jpg</p>
+                                <button type="button" class="btn btn-white-cocoa btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-2">
+                                    <i data-lucide="maximize-2" class="icon-sm"></i>
+                                    <span data-i18n="view_detail">Perbesar Gambar</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subjudul Galeri 5 Sertifikat Kejuaraan Tari & Dance -->
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <hr class="flex-grow-1 border-cocoa opacity-25">
+                <h3 class="h6 fw-bold text-cocoa-deep text-uppercase tracking-wider text-center mb-0" data-i18n="cert_dance_heading">
+                    Galeri 5 Sertifikat Kejuaraan Tari &amp; Dance
+                </h3>
+                <hr class="flex-grow-1 border-cocoa opacity-25">
+            </div>
+
+            <!-- Grid 5 Sertifikat Kejuaraan (1.jpg s/d 5.jpg di-render via script.js) -->
+            <div id="dance-certs-grid" class="row g-4 justify-content-center">
+                <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         6. CONTACT SECTION (SPLIT GEOMETRIC PANEL)
+         ========================================================= -->
+    <section id="contact" class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="gsap-contact-box rounded-cut-tl overflow-hidden shadow-cocoa border-tan">
+                <div class="row g-0">
+                    
+                    <!-- Sisi Kiri: Panel Coklat Pekat Ajakan Terhubung -->
+                    <div class="col-lg-5 bg-cocoa-rich text-white p-4 p-md-5 d-flex flex-column justify-content-center">
+                        <span class="badge bg-white bg-opacity-10 text-sand border border-tan rounded-pill px-3 py-2 text-uppercase tracking-wider mb-3 align-self-start" data-i18n="contact_tag">
+                            Mari Terhubung
+                        </span>
+                        <h2 class="font-serif fw-bold display-6 mb-3" data-i18n="contact_title">
+                            Kontak Saya
+                        </h2>
+                        <p class="text-sand lh-lg mb-0" data-i18n="contact_subtitle">
+                            Hubungi saya melalui email pribadi atau kunjungi akun Instagram saya untuk berkenalan maupun berkolaborasi.
+                        </p>
+                    </div>
+
+                    <!-- Sisi Kanan: Latar Putih dengan 2 Kartu Interaktif (Email & IG) -->
+                    <div class="col-lg-7 bg-cream-sand p-4 p-md-5 d-flex flex-column justify-content-center gap-3">
+                        
+                        <!-- Kartu Email Pribadi (mailto + Salin) -->
+                        <div class="card bg-white border-tan rounded-4 p-4 shadow-sm">
+                            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                                <div class="d-flex align-items-center gap-3 overflow-hidden">
+                                    <div class="icon-sq-md bg-cocoa-rich text-white rounded-3 flex-shrink-0">
+                                        <i data-lucide="mail" class="icon-md"></i>
+                                    </div>
+                                    <div class="overflow-hidden">
+                                        <small class="d-block fw-bold text-uppercase text-walnut tracking-wider" style="font-size: 11px;" data-i18n="contact_email_label">
+                                            Email Pribadi
+                                        </small>
+                                        <strong id="email-text" class="d-block text-cocoa-deep text-truncate">
+                                            khoirunaini160@gmail.com
+                                        </strong>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2 flex-shrink-0">
+                                    <a href="mailto:khoirunaini160@gmail.com" class="btn btn-cocoa-rich btn-sm rounded-pill px-3 py-2 fw-bold d-inline-flex align-items-center gap-1">
+                                        <i data-lucide="external-link" class="icon-sm"></i>
+                                        <span data-i18n="btn_send_email">Kirim Email</span>
+                                    </a>
+                                    <button type="button" onclick="copyEmail()" class="btn btn-outline-cocoa btn-sm rounded-pill px-3 py-2 fw-bold d-inline-flex align-items-center gap-1" title="Salin Email">
+                                        <i data-lucide="copy" class="icon-sm"></i>
+                                        <span data-i18n="btn_copy">Salin</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kartu Instagram Pribadi -->
+                        <a href="https://www.instagram.com/yraa_reaa?evlk=MWp4eWIxdm41OXMxNQ==" target="_blank" rel="noopener noreferrer" class="card bg-white border-tan rounded-4 p-4 shadow-sm text-decoration-none card-lift">
+                            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                                <div class="d-flex align-items-center gap-3 overflow-hidden">
+                                    <div class="icon-sq-md bg-walnut text-white rounded-3 flex-shrink-0">
+                                        <i data-lucide="instagram" class="icon-md"></i>
+                                    </div>
+                                    <div class="overflow-hidden">
+                                        <small class="d-block fw-bold text-uppercase text-walnut tracking-wider" style="font-size: 11px;" data-i18n="contact_ig_label">
+                                            Instagram Pribadi
+                                        </small>
+                                        <strong class="d-block text-cocoa-deep text-truncate">@yraa_reaa</strong>
+                                    </div>
+                                </div>
+                                <span class="btn btn-sand btn-sm rounded-pill px-3 py-2 fw-bold d-inline-flex align-items-center gap-1 align-self-start align-self-sm-center">
+                                    <span data-i18n="contact_ig_hint">Kunjungi Profil Instagram</span>
+                                    <i data-lucide="arrow-up-right" class="icon-sm"></i>
+                                </span>
+                            </div>
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         7. FOOTER (COKLAT PANGGANG PEKAT)
+         ========================================================= -->
+    <footer class="bg-cocoa-deep text-white py-4">
+        <div class="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 text-center text-sm-start">
+            <p class="small fw-semibold mb-0">
+                © <span id="year"></span> <span class="text-tan fw-bold">KHOIRUN NURAINI</span>. All rights reserved.
+            </p>
+            <p class="small text-sand mb-0" data-i18n="footer_note">
+                SMKN 1 Blitar • Teknik Jaringan Komputer &amp; Telekomunikasi
+            </p>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         TOAST NOTIFIKASI SALIN EMAIL (BOOTSTRAP 5)
+         ========================================================= -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="copy-toast" class="toast align-items-center text-white bg-cocoa-deep border-tan rounded-pill px-2 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center gap-2 small fw-medium">
+                    <i data-lucide="check-circle-2" class="icon-sm text-tan"></i>
+                    <span id="toast-msg">Alamat email berhasil disalin!</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL LIGHTBOX PREVIEW GAMBAR (BOOTSTRAP 5)
+         ========================================================= -->
+    <div class="modal fade" id="lightbox-modal" tabindex="-1" aria-labelledby="lightbox-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-white border-tan rounded-4 overflow-hidden shadow-lg">
+                <!-- Header Modal Coklat Pekat -->
+                <div class="modal-header bg-cocoa-rich text-white border-0 px-4 py-3">
+                    <div class="overflow-hidden pe-3">
+                        <h4 id="lightbox-title" class="modal-title h6 fw-bold text-white text-truncate mb-0">Judul Gambar</h4>
+                        <small id="lightbox-desc" class="text-sand d-block text-truncate">Keterangan file</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Tutup Preview"></button>
+                </div>
+
+                <!-- Area Preview Gambar -->
+                <div class="modal-body bg-cream-sand p-3 p-sm-4 text-center d-flex align-items-center justify-content-center lightbox-body-area">
+                    <img id="lightbox-img" src="" alt="Preview" class="img-fluid rounded-3 shadow lightbox-preview-img">
+                </div>
+
+                <!-- Footer Navigasi Prev / Next -->
+                <div class="modal-footer bg-white border-top border-tan px-4 py-2 d-flex justify-content-between">
+                    <button type="button" onclick="navigateLightbox(-1)" class="btn btn-sand btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1">
+                        <i data-lucide="chevron-left" class="icon-sm"></i>
+                        <span data-i18n="lb_prev">Sebelumnya</span>
+                    </button>
+                    <span id="lightbox-counter" class="small fw-bold text-cocoa-deep">1 / 8</span>
+                    <button type="button" onclick="navigateLightbox(1)" class="btn btn-sand btn-sm rounded-pill px-3 fw-bold d-inline-flex align-items-center gap-1">
+                        <span data-i18n="lb_next">Berikutnya</span>
+                        <i data-lucide="chevron-right" class="icon-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 2. GSAP 3 & ScrollTrigger CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- 3. Portfolio Custom JavaScript (dengan Animasi GSAP) -->
+    <script src="script.js"></script>
+</body>
+</html>
